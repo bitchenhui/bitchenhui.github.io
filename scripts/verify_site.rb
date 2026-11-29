@@ -27,7 +27,7 @@ CORE_REQUIRED_FILES = (%w[
   404.html
   sitemap.xml
   robots.txt
-  assets/img/og.png
+  assets/img/og.jpg
   resume/index.html
 ] + REDIRECT_ROUTES.keys).freeze
 RUNTIME_SCAN_GLOBS = %w[
@@ -377,6 +377,17 @@ abort "FAIL: article phase is retired; _layouts/post.html should stay removed." 
 
 abort "FAIL: #{SITE} does not exist; run `bundle exec jekyll build` first." unless SITE.directory?
 missing = CORE_REQUIRED_FILES.reject { |path| (SITE / path).file? }
+
+# 仓库内的 webp 封面按约定带有 -720 / -1080 缩略变体, project-card.html 的 srcset 直接引用它们.
+COVER_VARIANT_WIDTHS = [720, 1080].freeze
+(projects + opensource).each do |entry|
+  cover = entry.is_a?(Hash) ? entry["cover"] : nil
+  next unless cover.is_a?(String) && cover.start_with?("/assets/img/works/") && cover.end_with?(".webp")
+  COVER_VARIANT_WIDTHS.each do |width|
+    variant = cover.sub(".webp", "-#{width}.webp").delete_prefix("/")
+    abort "FAIL: cover #{cover} lacks thumbnail variant #{variant}; see the note in _data/projects.yml." unless (SITE / variant).file?
+  end
+end
 abort "FAIL: missing generated files: #{missing.join(', ')}" unless missing.empty?
 
 html_files = SITE.glob("**/*.html")

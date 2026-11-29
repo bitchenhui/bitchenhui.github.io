@@ -2,10 +2,26 @@
 {% assign repository_url = include.project.repository_url | default: "" | strip %}
 {% assign cover = include.project.cover | default: "" | strip %}
 {% assign card_prefix = include.prefix | default: "WORK" | strip %}
+{% comment %}
+  仓库内的 webp 封面按约定带有 -720 / -1080 缩略变体(见 _data/projects.yml), 只用于卡片缩略图;
+  「查看大图」对话框仍指向原图. sizes 与 main.scss 的栅格(单列断点 57.99rem / 25rem, 侧栏 22rem)对应.
+  注意: Liquid 4 的 assign 不支持带比较的布尔表达式(会静默截断), 判断只能内联在 if 里.
+{% endcomment %}
+{% assign cover_srcset = "" %}
+{% assign cover_ext = cover | slice: -5, 5 %}
+{% if cover contains "/assets/img/works/" and cover_ext == ".webp" %}
+  {% assign cover_base = cover | replace: ".webp", "" %}
+  {% assign cover_srcset = cover_base | append: "-720.webp 720w, " | append: cover_base | append: "-1080.webp 1080w" %}
+  {% if include.ordinal == 1 and cover != "" and card_prefix == "WORK" %}
+    {% assign cover_sizes = "(max-width: 57.99rem) calc(100vw - clamp(2rem, 8vw, 8rem)), calc((min(100vw - clamp(2rem, 8vw, 8rem), 82rem) - 26.5rem) * 0.535)" %}
+  {% else %}
+    {% assign cover_sizes = "(max-width: 25rem) calc(100vw - 2.2rem), (max-width: 57.99rem) calc((100vw - clamp(2rem, 8vw, 8rem) - 0.85rem) / 2), calc((min(100vw - clamp(2rem, 8vw, 8rem), 82rem) - 26.5rem) / 2)" %}
+  {% endif %}
+{% endif %}
 <article class="card project-card{% if include.ordinal == 1 and cover != "" and card_prefix == "WORK" %} project-card--featured{% endif %}">
   {% if cover != "" %}
     <a class="project-card__media" href="{{ cover | relative_url }}" data-image-open data-image-title="{{ include.project.title | escape }}" aria-label="查看{{ include.project.title | escape }}的大图">
-      <img class="project-card__cover" src="{{ cover | relative_url }}" alt="{{ include.project.title | escape }} 作品截图" loading="lazy" decoding="async">
+      <img class="project-card__cover" src="{{ cover | relative_url }}"{% if cover_srcset != "" %} srcset="{{ cover_srcset }}" sizes="{{ cover_sizes }}"{% endif %} alt="{{ include.project.title | escape }} 作品截图" loading="lazy" decoding="async">
       <span class="project-card__zoom" aria-hidden="true">查看大图 ↗</span>
     </a>
   {% endif %}
