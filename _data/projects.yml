@@ -4,7 +4,10 @@
 # period - 时间范围, 如 "2024.03 – 至今"
 # highlights - 量化成果列表
 # cover - 作品截图(强烈建议放): 图片放入 assets/img/works/ 后填
-# "/assets/img/works/文件名.png"; 也支持外部图片 URL.
+# "/assets/img/works/文件名.webp"; 也支持外部图片 URL.
+# 放在 assets/img/works/ 下的 webp 封面需同时提供同名缩略变体(卡片按屏幕尺寸选用, 原图只用于查看大图):
+#   f=<文件名>; for w in 720 1080; do sips -s format png --resampleWidth $w assets/img/works/$f.webp --out /tmp/$f.png && cwebp -q 80 -m 6 /tmp/$f.png -o assets/img/works/$f-$w.webp; done
+# scripts/verify_site.rb 会检查这对变体是否齐全.
 # 没有链接时, 一张真实截图就是作品最有说服力的展示.
 # project_url - 在线演示 / 介绍页链接(可选, 留空则不显示按钮)
 # repository_url - 代码仓库链接(可选, 留空则不显示按钮)

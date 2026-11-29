@@ -10,6 +10,9 @@ highlighter: rouge
 plugins:
   - jekyll-sitemap
 
+# GitHub Pages 在未声明 theme 时会注入 jekyll-theme-primer, 多发布一份本站不引用的 assets/css/style.css(约 76KB).
+theme: null
+
 author:
   name: "段晨辉"
   role: "像AI一样飞速迭代进化的音视频算法工程师"
