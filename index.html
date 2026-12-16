@@ -1,15 +1,21 @@
 ---
 layout: default
+impact:
+  - { value: "8000", unit: "万+", label: "年成本节省", context: "京东零售 · 音视频链路", source: "#work-1" }
+  - { value: "80", unit: "+", label: "AI 辅助产出算法", context: "agent-codec · 编码器迭代", source: "#work-1" }
+  - { value: "30", unit: "+", label: "发明专利", context: "视频算法处理 · 国内专利", source: "/resume/#resume-honors-title" }
 ---
 <div class="shell manual-layout">
   <section class="manual-hero" aria-labelledby="intro-title">
     <div class="hero-panel">
       <div class="hero-panel__copy">
-        <p class="eyebrow"><span>01 /</span> {{ site.author.name | escape }} <span class="hero-byline">VIDEO CODEC &amp; AI</span></p>
+        <p class="eyebrow"><span>01 /</span> VIDEO CODEC &amp; AI</p>
         <div class="hero-stage">
-          <h1 id="intro-title">{{ site.author.role | escape | replace: "音视频算法工程师", '<span class="hero-title__role">音视频算法工程师</span>' | replace: "飞速迭代进化", '<span class="hero-title__hook">飞速迭代进化</span>' }}</h1>
+          <h1 id="intro-title">{{ site.author.name | escape }}<span>｜</span>视频编解码算法专家</h1>
           <canvas class="hero-decode" aria-hidden="true" hidden></canvas>
         </div>
+        <p class="hero-slogan">用 AI 重塑算法研发，<br>让视频传输更高效，让每一帧更清晰。</p>
+        <p class="manual-hero__lead">专注于自研视频编解码器、<span>RTC 体验优化</span>与 AI 驱动的算法自进化。</p>
         <div class="hero-panel__actions">
           <a class="button button-primary" href="{{ '/resume/' | relative_url }}">查看在线简历 <span aria-hidden="true">↗</span></a>
         </div>
@@ -19,7 +25,7 @@ layout: default
       </div>
       {% include signal-frame.html %}
     </div>
-    {% include impact-strip.html %}
+    {% include impact-strip.html items=page.impact %}
     <nav class="anchor-nav" aria-label="本页内容">
       <a href="#capabilities"><span aria-hidden="true">02</span> 核心能力</a>
       <a href="#experience"><span aria-hidden="true">03</span> 工作与教育</a>

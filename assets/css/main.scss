@@ -298,19 +298,27 @@ main { min-height: calc(100vh - 10rem); }
 .hero-panel__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 1.2rem 0 0; padding: 0; }
 .hero-panel__tags li { padding: 0.25rem 0.48rem; border: 1px solid var(--line); color: var(--muted); font: 0.68rem/1.35 var(--mono); letter-spacing: 0.04em; }
 .manual-hero h1 {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
   color: var(--ink);
-  font-size: clamp(2.5rem, 5vw, 4.15rem);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
+  font-size: clamp(1.4rem, 3.65vw, 3.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
 }
-.hero-title__role { display: block; }
-/* 口号里的「飞速迭代进化」不允许被断行切开, 只能在短语边界换行. */
-.hero-title__hook { white-space: nowrap; }
-.manual-hero__lead { max-width: 48ch; text-wrap: pretty; margin-bottom: 1.7rem; color: var(--muted); font-size: clamp(0.96rem, 1.35vw, 1.12rem); }
+.manual-hero h1 span { color: var(--accent); font-weight: 400; }
+.hero-slogan {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.1rem, 2.1vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.5;
+}
+.manual-hero__lead {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+  text-wrap: balance;
+}
 .eyebrow, .section-index, .card-meta { color: var(--accent-strong); font-family: var(--mono); font-size: 0.75rem; font-weight: 650; letter-spacing: 0.10em; text-transform: uppercase; }
 .hero-panel .eyebrow { margin-bottom: 1.2rem; }
-.hero-panel .hero-byline { margin-left: 0.8rem; padding-left: 0.8rem; border-left: 1px solid var(--line); font-size: 0.68rem; letter-spacing: 0.06em; }
 .eyebrow span { color: var(--muted); }
 
 .signal-frame {
@@ -656,8 +664,17 @@ body:has(.image-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 43rem) {
   .hero-panel { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
-  .manual-hero h1 { font-size: clamp(1.95rem, 7vw, 2.8rem); }
-  .manual-hero__lead { margin-bottom: 1.25rem; }
+  .manual-hero h1 { font-size: min(7vw, 2.8rem); margin-bottom: 0.7rem; }
+  .hero-slogan { font-size: min(5vw, 1.65rem); }
+  .hero-panel .eyebrow { margin-bottom: 0.7rem; }
+  .hero-panel__tags { display: none; }
+  .manual-hero .impact-strip__context { display: none; }
+  .manual-hero .impact-strip__label { align-self: center; grid-row: 1 / span 2; }
+  .manual-hero .impact-strip { margin-top: 1rem; }
+  .manual-hero .impact-strip a { grid-template-columns: 6.6rem 1fr; padding-block: 0.5rem; }
+  .manual-hero .impact-strip__value { font-size: 1.6rem; }
+  .manual-hero__lead { margin-bottom: 1rem; }
+  .manual-hero__lead span { display: inline-block; }
   .signal-frame { width: min(100%, 31rem); }
   .impact-strip li + li { border-inline-start: 0; border-top: 1px solid var(--line); }
   .impact-strip { grid-template-columns: minmax(0, 1fr); }
@@ -683,7 +700,6 @@ body:has(.image-viewer[open]) { overflow: hidden; }
 @media (max-width: 25rem) {
   .site-brand__label { display: none; }
   .signal-frame__bar { padding: 0.58rem 0.55rem; font-size: 0.59rem; }
-  .hero-panel .hero-byline { font-size: 0.59rem; margin-left: 0.5rem; padding-left: 0.5rem; }
   .impact-strip__context { line-height: 1.5; }
   .card-grid, .card-grid--tools { grid-template-columns: minmax(0, 1fr); }
 }
