@@ -11,6 +11,6 @@
   source: "#work-1"
 - value: "23"
   unit: "%"
-  label: "RTC卡顿率下降"
+  label: "RTC 卡顿率下降"
   context: "腾讯 QQ · 双人通话"
   source: "#work-3"

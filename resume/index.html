@@ -2,7 +2,7 @@
 layout: default
 title: 简历
 permalink: /resume/
-description: "段晨辉的个人简历: 视频编解码算法工程师, 聚焦 AV1/VVC 编解码优化, 端上落地与端到端 RTC QoS/QoE."
+description: "段晨辉｜视频编解码算法专家。查看京东零售、小红书与腾讯的工作经历、技术成果和个人作品。"
 ---
 {% assign email = site.author.email | default: "" | strip %}
 {% assign wechat = site.author.wechat | default: "" | strip %}
@@ -94,7 +94,7 @@ description: "段晨辉的个人简历: 视频编解码算法工程师, 聚焦 A
             <li class="resume-work">
               <div class="resume-work__head">
                 <h3>{{ project.title | escape }}</h3>
-                {% if cover != "" %}<a class="resume-work__diagram no-print" href="{{ cover | relative_url }}" data-image-open data-image-title="{{ project.title | escape }}">查看图示 <span aria-hidden="true">↗</span></a>{% endif %}
+                {% if cover != "" %}<a class="resume-work__diagram no-print" href="{{ cover | relative_url }}" data-image-open aria-label="查看图示：{{ project.title | escape }}" data-image-title="{{ project.title | escape }}">查看图示 <span aria-hidden="true">↗</span></a>{% endif %}
                 {% if project.stack and project.stack != empty %}
                   <ul class="tag-list" aria-label="技术栈">
                     {% for item in project.stack %}<li class="tag">{{ item | escape }}</li>{% endfor %}
@@ -158,7 +158,7 @@ description: "段晨辉的个人简历: 视频编解码算法工程师, 聚焦 A
     {% endif %}
 
     <footer class="resume__footer">
-      <p>最新在线简历: <a href="{{ '/resume/' | absolute_url }}">{{ '/resume/' | absolute_url | remove: "https://" | remove: "http://" | escape }}</a></p>
+      <p>在线简历：<a href="{{ '/resume/' | absolute_url }}">{{ '/resume/' | absolute_url | remove: "https://" | remove: "http://" | escape }}</a></p>
     </footer>
   </article>
 </div>

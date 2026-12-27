@@ -11,13 +11,15 @@ impact:
       <div class="hero-panel__copy">
         <p class="eyebrow"><span>01 /</span> VIDEO CODEC &amp; AI</p>
         <div class="hero-stage">
-          <h1 id="intro-title">{{ site.author.name | escape }}<span>｜</span>视频编解码算法专家</h1>
+          <h1 id="intro-title">{{ site.author.name | escape }}<span>｜</span>{{ site.author.role | escape }}</h1>
           <canvas class="hero-decode" aria-hidden="true" hidden></canvas>
         </div>
         <p class="hero-slogan">用 AI 重塑算法研发，<br>让视频传输更高效，让每一帧更清晰。</p>
         <p class="manual-hero__lead">专注于自研视频编解码器、<span>RTC 体验优化</span>与 AI 驱动的算法自进化。</p>
         <div class="hero-panel__actions">
           <a class="button button-primary" href="{{ '/resume/' | relative_url }}">查看在线简历 <span aria-hidden="true">↗</span></a>
+          <a class="button hero-shortcut" href="#projects">作品</a>
+          <a class="button hero-shortcut" href="#contact">联系</a>
         </div>
         <ul class="hero-panel__tags" aria-label="技术方向">
           <li>AV1 / VVC</li><li>AGENT LOOP</li><li>RTC / QoS / QoE</li>
@@ -109,14 +111,14 @@ impact:
     {% assign linkedin = site.author.linkedin | default: "" | strip %}
     {% assign resume_url = site.author.resume_url | default: "" | strip %}
     {% if email != "" or wechat != "" or github != "" or linkedin != "" or resume_url != "" %}
-      <p>如果有视频编解码算法优化, 音视频体验优化或AI重构音视频工作流等方向的需求和问题, 欢迎随时联系交流.</p>
+      <p>欢迎交流视频编解码、音视频体验优化和 AI 辅助算法研发。</p>
       <div class="contact-actions">
         {% if email != "" %}
           <a class="button contact-action" href="mailto:{{ email | escape }}">{{ email | escape }}</a>
         {% endif %}
         {% if wechat != "" %}
           <div class="contact-wechat">
-            <span>微信: <span class="profile-card__wechat">{{ wechat | escape }}</span></span>
+            <span>微信：<span class="profile-card__wechat">{{ wechat | escape }}</span></span>
             <button class="button" type="button" data-copy-wechat="{{ wechat | escape }}" hidden>复制微信号</button>
           </div>
         {% endif %}

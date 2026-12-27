@@ -1,5 +1,5 @@
 title: "段晨辉个人空间"
-description: "段晨辉个人主页: 视频编解码算法, RTC端到端QoS/QoE优化与AI驱动研发."
+description: "段晨辉｜视频编解码算法专家。专注于自研视频编解码器、RTC 体验优化与 AI 驱动的算法自进化。"
 url: "https://bitchenhui.github.io"
 baseurl: ""
 lang: "zh-CN"
@@ -15,7 +15,7 @@ theme: null
 
 author:
   name: "段晨辉"
-  role: "像AI一样飞速迭代进化的音视频算法工程师"
+  role: "视频编解码算法专家"
   # 可选: hero 区与简历页头部的个人简介行, 留空则不显示
   intro: ""
   email: "ppduan50@gmail.com"
@@ -29,17 +29,17 @@ author:
   resume_url: ""
 
 current_focus:
-  - 用AI重塑算法研发日常工作流
-  - 视频图像编解码算法优化
-  - RTC端到端QoS/QoE及直播/点播体验优化
+  - AI 辅助算法研发
+  - 视频与图像编解码优化
+  - RTC、直播与点播体验优化
 
 skills:
-  - name: LLM驱动的算法自进化agent设计优化
-    description: 利用agent+loop+RSI能力设计自动算法设计迭代系统. 系统还在持续优化中, release的版本已投入自研265编码器的日常算法优化迭代中, 大幅度提升效率.
-  - name: 视频图像编解码算法优化(H.265/H.266/AV1/NVC)
-    description: 具备从0-1搭建视频编解码技术体系的经验和能力, 并能够根据业务需求进行优化和迭代. 拿到业务收益同时编码器性能达到行业top.
-  - name: RTC端到端QoS/QoE与音视频体验优化
-    description: 覆盖端侧编码器与参数自适应、ARQ/FEC协同和服务端带宽预测; 结合前处理、内容自适应转码与编码策略, 改善RTC/直播/点播的卡顿、清晰度和成本.
+  - name: AI 驱动的编码算法迭代
+    description: 设计基于大语言模型的智能体，让算法设计与优化自动循环，用于自研 H.265 编码器的日常迭代。
+  - name: 视频编解码器研发与优化
+    description: 从零搭建编解码研发体系，围绕 H.265、H.266、AV1 和 NVC，优化编码效率、解码速度与端侧部署。
+  - name: RTC 端到端 QoS/QoE 与音视频体验优化
+    description: 协同优化端侧编码、ARQ/FEC 与服务端带宽预测，结合前处理和内容自适应转码，减少卡顿并降低传输成本。
 
 visitor_counter:
   enabled: true

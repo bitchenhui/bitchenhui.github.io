@@ -20,7 +20,7 @@
 {% endif %}
 <article class="card project-card{% if include.ordinal == 1 and cover != "" and card_prefix == "WORK" %} project-card--featured{% endif %}">
   {% if cover != "" %}
-    <a class="project-card__media" href="{{ cover | relative_url }}" data-image-open data-image-title="{{ include.project.title | escape }}" aria-label="查看{{ include.project.title | escape }}的大图">
+    <a class="project-card__media" href="{{ cover | relative_url }}" data-image-open data-image-title="{{ include.project.title | escape }}" aria-label="查看大图：{{ include.project.title | escape }}">
       <img class="project-card__cover" src="{{ cover | relative_url }}"{% if cover_srcset != "" %} srcset="{{ cover_srcset }}" sizes="{{ cover_sizes }}"{% endif %} alt="{{ include.project.title | escape }} 作品截图" loading="lazy" decoding="async">
       <span class="project-card__zoom" aria-hidden="true">查看大图 ↗</span>
     </a>

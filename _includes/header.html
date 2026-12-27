@@ -1,8 +1,9 @@
 <div class="shell site-header__inner">
-  <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name | escape }} 首页">
+  <a class="site-brand" href="{{ '/' | relative_url }}">
     <span class="site-brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="m9 7 7 5-7 5z" fill="currentColor" stroke="none"/></svg></span>
     <strong>{{ site.author.name | escape }}</strong>
-    <span class="site-brand__label" aria-hidden="true">CODEC / PORTFOLIO</span>
+    <span class="site-brand__label">CODEC / PORTFOLIO</span>
+    <span class="visually-hidden">首页</span>
   </a>
   <nav class="site-header__nav" aria-label="站点页面">
     <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>个人空间</a>

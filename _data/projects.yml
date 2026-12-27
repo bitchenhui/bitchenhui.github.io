@@ -11,8 +11,8 @@
 # 没有链接时, 一张真实截图就是作品最有说服力的展示.
 # project_url - 在线演示 / 介绍页链接(可选, 留空则不显示按钮)
 # repository_url - 代码仓库链接(可选, 留空则不显示按钮)
-- title: "agent-codec智能体系统"
-  description: "自研编码器 Agent: 驱动LLM自动化设计与迭代编码算法, 持续优化编码器性能."
+- title: "agent-codec 智能体系统"
+  description: "用大语言模型自动设计和迭代编码算法，优化自研编码器性能。"
   stack:
     - Python
     - CLI
@@ -20,8 +20,8 @@
   project_url: ""
   repository_url: ""
 
-- title: "核心编码器性能"
-  description: "自研成熟265相比x265节省码率30%+; 正在自研的266相比x265节省码率50%+"
+- title: "自研编码器性能对比"
+  description: "与 x265 相比，自研 H.265、H.266 编码器分别节省码率 30%+、50%+。"
   stack:
     - C/C++
     - CLI
@@ -29,8 +29,8 @@
   project_url: ""
   repository_url: ""
 
-- title: "视频编解码CTC和质量评估工具"
-  description: "用于管理编码器实验配置, 对比 BD-rate 结果并生成报告的自研命令行工具与集群."
+- title: "视频编解码 CTC 与质量评估工具"
+  description: "管理编码实验配置，对比 BD-rate 结果并生成报告。"
   stack:
     - Python
     - CLI
@@ -39,7 +39,7 @@
   repository_url: ""
 
 - title: "视频码流分析软件"
-  description: "面向音视频技术同学的自研码流分析工具: 线上高效定位算法问题, 查看视频码流信息, 支持多种视频格式."
+  description: "解析多种格式的视频码流，帮助定位线上算法问题。"
   stack:
     - Python/C++
     - CLI
@@ -48,7 +48,7 @@
   repository_url: ""
 
 - title: "视频图像增强工具"
-  description: "用于端上/服务端的画质增强，大幅提升画质体验效果."
+  description: "用于客户端和服务端的视频画质增强。"
   stack:
     - Python
     - CLI
