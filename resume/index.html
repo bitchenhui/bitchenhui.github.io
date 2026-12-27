@@ -24,7 +24,7 @@ description: "段晨辉｜视频编解码算法专家。查看京东零售、小
       {% if site.skills and site.skills != empty %}<a href="#resume-skills-title"><span aria-hidden="true">03</span> 核心能力</a>{% endif %}
       {% if site.data.projects and site.data.projects != empty %}<a href="#resume-projects-title"><span aria-hidden="true">04</span> 个人作品</a>{% endif %}
       {% if site.data.education and site.data.education != empty %}<a href="#resume-education-title"><span aria-hidden="true">05</span> 教育背景</a>{% endif %}
-      {% if site.data.honors and site.data.honors != empty %}<a href="#resume-honors-title"><span aria-hidden="true">06</span> 收获</a>{% endif %}
+      {% if site.data.honors and site.data.honors != empty %}<a href="#resume-honors-title"><span aria-hidden="true">06</span> 专利与荣誉</a>{% endif %}
     </nav>
     <p class="resume-index__note">打印版会自动隐藏目录，使用白底排版。</p>
   </aside>
@@ -41,12 +41,13 @@ description: "段晨辉｜视频编解码算法专家。查看京东零售、小
         {% if avatar != "" %}<img class="resume__avatar" src="{{ avatar | relative_url }}" width="80" height="80" alt="">{% endif %}
       </div>
       <ul class="resume__contacts" aria-label="联系方式">
-        {% if email != "" %}<li><span>EMAIL</span><a href="mailto:{{ email | escape }}">{{ email | escape }}</a></li>{% endif %}
-        {% if wechat != "" %}<li><span>WECHAT</span>{{ wechat | escape }}</li>{% endif %}
+        {% if email != "" %}<li><span>EMAIL</span><a href="mailto:{{ email | escape }}">{{ email | escape }}</a><button type="button" class="copy-contact no-print" data-copy-email="{{ email | escape }}" hidden>复制邮箱</button></li>{% endif %}
+        {% if wechat != "" %}<li><span>WECHAT</span>{{ wechat | escape }}<button type="button" class="copy-contact no-print" data-copy-wechat="{{ wechat | escape }}" hidden>复制微信号</button></li>{% endif %}
         {% if github != "" %}<li><a href="{{ github | escape }}">GitHub</a></li>{% endif %}
         {% if linkedin != "" %}<li><a href="{{ linkedin | escape }}">LinkedIn</a></li>{% endif %}
         {% if resume_url != "" %}<li><a href="{{ resume_url | relative_url | escape }}">PDF 简历</a></li>{% endif %}
       </ul>
+      <p class="contact-status no-print" role="status"></p>
     </header>
     {% include impact-strip.html %}
 
@@ -62,7 +63,9 @@ description: "段晨辉｜视频编解码算法专家。查看京东零售、小
     {% if site.data.experience and site.data.experience != empty %}
       <section class="resume__section" aria-labelledby="resume-experience-title">
         <h2 id="resume-experience-title"><span class="resume__section-index" aria-hidden="true">02</span>工作经历</h2>
+        <div class="experience-list">
         {% for item in site.data.experience %}{% include experience-item.html item=item anchor=forloop.index %}{% endfor %}
+        </div>
       </section>
     {% endif %}
 
@@ -91,10 +94,10 @@ description: "段晨辉｜视频编解码算法专家。查看京东零售、小
             {% assign project_url = project.project_url | default: "" | strip %}
             {% assign repository_url = project.repository_url | default: "" | strip %}
             {% assign cover = project.cover | default: "" | strip %}
-            <li class="resume-work">
+            <li class="resume-work"{% if project.anchor %} id="{{ project.anchor | escape }}"{% endif %}>
               <div class="resume-work__head">
                 <h3>{{ project.title | escape }}</h3>
-                {% if cover != "" %}<a class="resume-work__diagram no-print" href="{{ cover | relative_url }}" data-image-open aria-label="查看图示：{{ project.title | escape }}" data-image-title="{{ project.title | escape }}">查看图示 <span aria-hidden="true">↗</span></a>{% endif %}
+                {% if cover != "" %}<a class="resume-work__diagram no-print" href="{{ cover | relative_url }}" data-image-open aria-label="{{ project.action | default: "查看图示" | escape }}：{{ project.title | escape }}" data-image-title="{{ project.title | escape }}">{{ project.action | default: "查看图示" | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
                 {% if project.stack and project.stack != empty %}
                   <ul class="tag-list" aria-label="技术栈">
                     {% for item in project.stack %}<li class="tag">{{ item | escape }}</li>{% endfor %}
@@ -123,7 +126,7 @@ description: "段晨辉｜视频编解码算法专家。查看京东零售、小
               {% assign tool_url = tool.project_url | default: "" | strip %}
               {% assign tool_repo = tool.repository_url | default: "" | strip %}
               <li>
-                <span class="resume-tools__name">{{ tool.title | escape }}</span>
+                <span class="resume-tools__name"><small class="no-print">OSS / {{ forloop.index | prepend: "0" | slice: -2, 2 }}</small> {{ tool.title | escape }}</span>
                 <span class="resume-tools__desc">{{ tool.description | escape }}</span>
                 <span class="resume-tools__links no-print">
                   {% if tool_url != "" %}<a href="{{ tool_url | escape }}" target="_blank" rel="noopener noreferrer">在线体验</a>{% endif %}
@@ -150,7 +153,7 @@ description: "段晨辉｜视频编解码算法专家。查看京东零售、小
 
     {% if site.data.honors and site.data.honors != empty %}
       <section class="resume__section" aria-labelledby="resume-honors-title">
-        <h2 id="resume-honors-title"><span class="resume__section-index" aria-hidden="true">06</span>收获</h2>
+        <h2 id="resume-honors-title"><span class="resume__section-index" aria-hidden="true">06</span>专利与荣誉</h2>
         <ul>
           {% for honor in site.data.honors %}<li>{{ honor | escape }}</li>{% endfor %}
         </ul>

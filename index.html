@@ -1,9 +1,5 @@
 ---
 layout: default
-impact:
-  - { value: "8000", unit: "万+", label: "年成本节省", context: "京东零售 · 音视频链路", source: "#work-1" }
-  - { value: "80", unit: "+", label: "AI 辅助产出算法", context: "agent-codec · 编码器迭代", source: "#work-1" }
-  - { value: "30", unit: "+", label: "发明专利", context: "视频算法处理 · 国内专利", source: "/resume/#resume-honors-title" }
 ---
 <div class="shell manual-layout">
   <section class="manual-hero" aria-labelledby="intro-title">
@@ -27,7 +23,7 @@ impact:
       </div>
       {% include signal-frame.html %}
     </div>
-    {% include impact-strip.html items=page.impact %}
+    {% include impact-strip.html %}
     <nav class="anchor-nav" aria-label="本页内容">
       <a href="#capabilities"><span aria-hidden="true">02</span> 核心能力</a>
       <a href="#experience"><span aria-hidden="true">03</span> 工作与教育</a>
@@ -114,19 +110,19 @@ impact:
       <p>欢迎交流视频编解码、音视频体验优化和 AI 辅助算法研发。</p>
       <div class="contact-actions">
         {% if email != "" %}
-          <a class="button contact-action" href="mailto:{{ email | escape }}">{{ email | escape }}</a>
+          <div class="contact-pair"><a href="mailto:{{ email | escape }}">{{ email | escape }}</a><button type="button" class="copy-contact no-print" data-copy-email="{{ email | escape }}" hidden>复制邮箱</button></div>
         {% endif %}
         {% if wechat != "" %}
-          <div class="contact-wechat">
+          <div class="contact-pair">
             <span>微信：<span class="profile-card__wechat">{{ wechat | escape }}</span></span>
-            <button class="button" type="button" data-copy-wechat="{{ wechat | escape }}" hidden>复制微信号</button>
+            <button class="copy-contact" type="button" data-copy-wechat="{{ wechat | escape }}" hidden>复制微信号</button>
           </div>
         {% endif %}
-        {% if github != "" %}<a class="button contact-action" href="{{ github | escape }}">GitHub</a>{% endif %}
+        {% if github != "" %}<a class="button contact-action" href="{{ github | escape }}">GitHub ↗</a>{% endif %}
         {% if linkedin != "" %}<a class="button contact-action" href="{{ linkedin | escape }}">LinkedIn</a>{% endif %}
         {% if resume_url != "" %}<a class="button contact-action" href="{{ resume_url | relative_url | escape }}">PDF 简历</a>{% endif %}
       </div>
-      {% if wechat != "" %}<p class="contact-status" role="status"></p>{% endif %}
+      <p class="contact-status no-print" role="status"></p>
     {% else %}
       <p class="empty-state">公开联系方式待补充.</p>
     {% endif %}

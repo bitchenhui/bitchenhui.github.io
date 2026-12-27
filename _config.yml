@@ -23,7 +23,7 @@ author:
   avatar: "/assets/img/avatar.webp"
   # 展示在侧栏卡片「联系」中的微信号
   wechat: "DMorningSun"
-  github: ""
+  github: "https://github.com/bitchenhui"
   linkedin: ""
   # 可选: 上传 PDF 简历到 assets/ 后填 "/assets/resume.pdf"; 留空则只显示在线简历 /resume/
   resume_url: ""

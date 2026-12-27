@@ -1,6 +1,20 @@
 # AI 开源工具, 展示在首页「个人作品」区下方的 OPEN TOOLS 子区, 简历页同步.
 # 字段同 _data/projects.yml; 建议填 project_url(在线体验) 和 repository_url(源码).
-# 展示顺序约定: 支持在线体验(project_url 非空)的在前, 仅源码的在后.
+- title: "av-knowledge"
+  description: "用大语言模型精读 eess.IV 论文，支持按问题检索证据。"
+  stack:
+    - LLM
+  project_url: "https://bitchenhui.github.io/av-knowledge/"
+  repository_url: "https://github.com/bitchenhui/av-knowledge"
+
+- title: "AVllm"
+  description: "记录从零训练音视频领域大模型的全过程。"
+  stack:
+    - Python
+    - LLM
+  project_url: ""
+  repository_url: "https://github.com/bitchenhui/AVllm"
+
 - title: "pickAHKstock"
   description: "汇总港股观察池信息，辅助小资金投资研究。"
   stack:
@@ -8,13 +22,6 @@
     - 数据分析
   project_url: "https://bitchenhui.github.io/pickAHKstock/"
   repository_url: "https://github.com/bitchenhui/pickAHKstock"
-
-- title: "av-knowledge"
-  description: "用大语言模型精读 eess.IV 论文，支持按问题检索证据。"
-  stack:
-    - LLM
-  project_url: "https://bitchenhui.github.io/av-knowledge/"
-  repository_url: "https://github.com/bitchenhui/av-knowledge"
 
 - title: "DailyWorkHorse"
   description: "将定时提醒和指定消息推送到微信。"
@@ -38,11 +45,3 @@
     - macOS
   project_url: ""
   repository_url: "https://github.com/bitchenhui/server-monitor"
-
-- title: "AVllm"
-  description: "记录从零训练音视频领域大模型的全过程。"
-  stack:
-    - Python
-    - LLM
-  project_url: ""
-  repository_url: "https://github.com/bitchenhui/AVllm"

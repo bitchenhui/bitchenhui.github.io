@@ -191,7 +191,10 @@ experience.each_with_index do |item, index|
   missing_fields = EXPERIENCE_FIELDS.reject { |field| item.is_a?(Hash) && item.key?(field) }
   abort "FAIL: experience #{index + 1} lacks fields: #{missing_fields.join(', ')}" unless missing_fields.empty?
   unless %w[period role summary].all? { |field| item[field].is_a?(String) && !item[field].strip.empty? } &&
-         item["highlights"].is_a?(Array) && item["highlights"].all? { |highlight| highlight.is_a?(String) && !highlight.strip.empty? }
+         item["highlights"].is_a?(Array) && item["highlights"].all? { |highlight|
+           text = highlight.is_a?(Hash) ? highlight["text"] : highlight
+           text.is_a?(String) && !text.strip.empty?
+         }
     abort "FAIL: experience #{index + 1} has invalid field types or empty required content."
   end
 end
@@ -586,7 +589,20 @@ end
 stub_locs = sitemap.scan(%r{<loc>\s*#{Regexp.escape(site_origin)}#{Regexp.escape(relative_site_url("/#{stub_dir}/", baseurl))}[^<]*</loc>})
 abort "FAIL: sitemap must not advertise redirect stubs under /#{stub_dir}/." unless stub_locs.empty?
 resume_output = generated_html.fetch("resume/index.html")
-%w[id="resume-title" 当前关注 核心能力 工作经历 个人作品 教育背景 收获].each do |marker|
+[home, resume_output].each do |page|
+  strip = page[%r{<ul class="impact-strip".*?</ul>}m].to_s
+  targets = strip.scan(/href="([^"]+)"/).flatten
+  honors = page.equal?(home) ? "#{relative_site_url('/resume/', baseurl)}#resume-honors-title" : "#resume-honors-title"
+  unless targets == ["#jd-savings", "#agent-codec", honors, "#qq-rtc"]
+    abort "FAIL: unexpected impact destinations: #{targets.inspect}"
+  end
+  targets.each do |href|
+    target_page = href == honors ? resume_output : page
+    id = href.split("#").last
+    abort "FAIL: missing or duplicate impact target #{href}" unless target_page.scan(%(id="#{id}")).length == 1
+  end
+end
+%w[id="resume-title" 当前关注 核心能力 工作经历 个人作品 教育背景 专利与荣誉].each do |marker|
   abort "FAIL: generated resume page lacks #{marker}." unless resume_output.include?(marker)
 end
 abort "FAIL: resume must label works as 个人作品, not 项目经历." if resume_output.include?("项目经历")

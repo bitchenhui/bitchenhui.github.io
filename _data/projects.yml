@@ -13,9 +13,12 @@
 # repository_url - 代码仓库链接(可选, 留空则不显示按钮)
 - title: "agent-codec 智能体系统"
   description: "用大语言模型自动设计和迭代编码算法，优化自研编码器性能。"
+  anchor: agent-codec
   stack:
     - Python
-    - CLI
+    - LLM Agent
+    - 编码算法迭代
+  action: "查看系统架构"
   cover: "/assets/img/works/agent-codec-loop.webp"
   project_url: ""
   repository_url: ""
@@ -24,7 +27,9 @@
   description: "与 x265 相比，自研 H.265、H.266 编码器分别节省码率 30%+、50%+。"
   stack:
     - C/C++
-    - CLI
+    - H.265 / H.266
+    - RD 曲线
+  action: "查看性能曲线"
   cover: "/assets/img/works/encoder-rd-curves.webp"
   project_url: ""
   repository_url: ""
@@ -33,7 +38,9 @@
   description: "管理编码实验配置，对比 BD-rate 结果并生成报告。"
   stack:
     - Python
-    - CLI
+    - CTC
+    - BD-rate
+  action: "查看实验面板"
   cover: "/assets/img/works/ctc-dashboard.webp"
   project_url: ""
   repository_url: ""
@@ -42,7 +49,9 @@
   description: "解析多种格式的视频码流，帮助定位线上算法问题。"
   stack:
     - Python/C++
-    - CLI
+    - 码流解析
+    - 块划分
+  action: "查看码流解析"
   cover: "/assets/img/works/bitstream-analyzer.webp"
   project_url: ""
   repository_url: ""
@@ -51,7 +60,9 @@
   description: "用于客户端和服务端的视频画质增强。"
   stack:
     - Python
-    - CLI
+    - 画质增强
+    - 局部放大
+  action: "查看增强预览"
   cover: "/assets/img/works/video-enhancer.webp"
   project_url: ""
   repository_url: ""

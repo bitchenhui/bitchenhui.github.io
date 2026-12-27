@@ -1,10 +1,10 @@
 {% assign impacts = include.items | default: site.data.impact -%}
 {% if impacts and impacts != empty and site.data.experience and site.data.experience != empty %}
-<ul class="impact-strip" aria-label="代表成果，点击查看相关经历">
+<ul class="impact-strip" aria-label="代表成果，点击查看详情">
   {% for impact in impacts %}
     {% assign prefix = impact.source | slice: 0 -%}
     <li>
-      <a href="{% if prefix == '#' %}{{ impact.source | escape }}{% else %}{{ impact.source | relative_url | escape }}{% endif %}">
+      <a href="{% if impact.source == '#resume-honors-title' and page.url != '/resume/' %}{{ '/resume/' | relative_url }}{{ impact.source }}{% elsif prefix == '#' %}{{ impact.source | escape }}{% else %}{{ impact.source | relative_url | escape }}{% endif %}">
         <span class="impact-strip__value">{{ impact.value | escape }}<small>{{ impact.unit | escape }}</small></span>
         <span class="impact-strip__label">{{ impact.label | escape }} <span aria-hidden="true">↗</span></span>
         <span class="impact-strip__context">{{ impact.context | escape }}</span>
